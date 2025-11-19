@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef } from 'react';
-import { Gender, HealthGoal, saveUserProfile, setOnboardingCompleted } from '@/services/onboarding';
+import { Gender, HealthGoal, saveUserProfile } from '@/services/onboarding';
 
 export default function Welcome4Screen() {
   const router = useRouter();
@@ -45,7 +45,7 @@ export default function Welcome4Screen() {
       };
 
       await saveUserProfile(profile);
-      await setOnboardingCompleted();
+      // Note: Not setting onboarding as completed - welcome screens will always show on app start
 
       // Navigate to main app
       router.replace('/(tabs)');
